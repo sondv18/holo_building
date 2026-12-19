@@ -24,6 +24,7 @@ const welcome: TourDef = {
     {
       target: 'nav-pos',
       device: 'desktop',
+      optional: true, // thủ kho, kế toán không có quyền bán: không có nút này
       title: 'Màn bán hàng (F1)',
       body: 'Bấm đây hoặc phím F1 ở bất kỳ đâu để vào màn bán hàng.',
       side: 'bottom',
