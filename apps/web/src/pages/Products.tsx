@@ -308,7 +308,7 @@ function ProductForm({ product, onClose }: { product: ProductDto | null; onClose
           <table className="w-full text-sm">
             <thead className="text-left text-xs text-slate-500">
               <tr>
-                <th className="w-56 py-1">{t('Đơn vị')}</th>
+                <th className="w-36 py-1">{t('Đơn vị')}</th>
                 <th className="w-52">{t('Quy đổi')}</th>
                 <th className="w-32">{t('Giá lẻ *')}</th>
                 <th className="w-32">{t('Giá thợ')}</th>
@@ -329,10 +329,10 @@ function ProductForm({ product, onClose }: { product: ProductDto | null; onClose
                         .map((u) => (
                           <option key={u.id} value={u.id}>
                             {u.name}
-                            {u.allowDecimal ? ` (${t('bán lẻ thập phân')})` : ''}
                           </option>
                         ))}
                     </Select>
+                    {units.data?.find((u) => u.id === r.unitId)?.allowDecimal && <div className="mt-1 text-xs text-slate-500">{t('bán lẻ thập phân')}</div>}
                     {r.isBase && <div className="mt-1 text-xs text-brand-700">{t('Đơn vị cơ bản (tồn kho tính theo đơn vị này)')}</div>}
                   </td>
                   <td className="py-2 pr-2">
