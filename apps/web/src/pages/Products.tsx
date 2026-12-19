@@ -308,7 +308,7 @@ function ProductForm({ product, onClose }: { product: ProductDto | null; onClose
           <table className="w-full text-sm">
             <thead className="text-left text-xs text-slate-500">
               <tr>
-                <th className="py-1">{t('Đơn vị')}</th>
+                <th className="w-56 py-1">{t('Đơn vị')}</th>
                 <th className="w-52">{t('Quy đổi')}</th>
                 <th className="w-32">{t('Giá lẻ *')}</th>
                 <th className="w-32">{t('Giá thợ')}</th>
