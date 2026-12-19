@@ -107,7 +107,7 @@ export default function Reports() {
           columns={[
             { key: 'l', header: t(GROUP_COL[groupBy] ?? 'Nhóm'), render: (r) => r.label },
             { key: 'o', header: t('Số đơn'), align: 'right', render: (r) => r.orders },
-            ...(groupBy === 'product' || groupBy === 'category' ? [{ key: 'q', header: t('Số lượng'), align: 'right' as const, render: (r: any) => qty(r.qtyMilli) }] : []),
+            ...(groupBy === 'product' || groupBy === 'category' ? [{ key: 'q', header: t('Số lượng'), align: 'right' as const, render: (r: any) => (r.unitName ? `${qty(r.qtyMilli)} ${r.unitName}` : qty(r.qtyMilli)) }] : []),
             { key: 'g', header: t('Doanh thu gộp'), align: 'right', render: (r) => money(r.grossMinor) },
             { key: 'd', header: t('Giảm giá'), align: 'right', render: (r) => money(r.discountMinor) },
             { key: 'n', header: t('Doanh thu thuần'), align: 'right', render: (r) => <b>{money(r.netMinor)}</b> },

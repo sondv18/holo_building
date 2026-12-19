@@ -112,6 +112,7 @@ export function revenueBy(ctx: AppContext, r: Range, groupBy: GroupBy, lang: Lan
   const labelCol = groupBy === 'product' ? 'MAX(si.name_snapshot)' : `COALESCE(MAX(c.name), ${sqlText('Chưa phân loại')})`;
   const rows = ctx.db.all<Row>(
     `SELECT ${keyCol} AS k, ${labelCol} AS label, COUNT(DISTINCT s.id) AS orders, SUM(si.base_qty_milli) AS qty,
+            ${groupBy === 'product' ? "(SELECT un.name FROM product_units pu JOIN units un ON un.id = pu.unit_id WHERE pu.variant_id = si.variant_id AND pu.is_base = 1 LIMIT 1)" : 'NULL'} AS unit,
             SUM(si.gross_minor) AS gross, SUM(si.discount_minor + si.allocated_order_discount_minor) AS discount, SUM(si.line_total_minor) AS net, SUM(si.cogs_minor) AS cogs
      FROM sale_items si JOIN sales s ON s.id = si.sale_id JOIN product_variants v ON v.id = si.variant_id JOIN products p ON p.id = v.product_id
      LEFT JOIN categories c ON c.id = p.category_id
@@ -121,7 +122,7 @@ export function revenueBy(ctx: AppContext, r: Range, groupBy: GroupBy, lang: Lan
     r.to,
   );
   void tz;
-  return rows.map((x) => ({ key: x.k, label: x.label, orders: x.orders, qtyMilli: x.qty, grossMinor: x.gross, discountMinor: x.discount, netMinor: x.net, cogsMinor: x.cogs, profitMinor: x.net - x.cogs }));
+  return rows.map((x) => ({ key: x.k, label: x.label, orders: x.orders, qtyMilli: x.qty, unitName: (x.unit as string | null) ?? null, grossMinor: x.gross, discountMinor: x.discount, netMinor: x.net, cogsMinor: x.cogs, profitMinor: x.net - x.cogs }));
 }
 
 export function debtReport(ctx: AppContext) {

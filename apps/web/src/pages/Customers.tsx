@@ -44,7 +44,9 @@ export default function Customers() {
             setOffset(0);
           }}
         />
-        <Checkbox checked={onlyDebt} onChange={setOnlyDebt} label={t('Chỉ khách đang nợ')} />
+        <div className="shrink-0 whitespace-nowrap">
+          <Checkbox checked={onlyDebt} onChange={setOnlyDebt} label={t('Chỉ khách đang nợ')} />
+        </div>
       </div>
       <Table
         rows={list.data?.items ?? []}
