@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Bản dịch riêng HOLO Building: giao hàng, công trình, công nợ, quy đổi đơn vị.
 const en: Record<string, string> = {
+  'Giao hàng & công trình': 'Deliveries & sites',
   'Phần mềm quản lý cửa hàng vật liệu xây dựng: bán hàng theo nhiều đơn vị, giá theo nhóm khách, giao hàng tới công trình, công nợ khách và nhà cung cấp.':
     'Management software for building materials stores: multi-unit selling, customer-group pricing, delivery to construction sites, customer and supplier debts.',
   'Hạn thanh toán (số ngày, 0 = không hạn)': 'Payment term (days, 0 = no term)',
