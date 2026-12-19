@@ -35,6 +35,7 @@ export default function Deliveries() {
   return (
     <div>
       <PageHeader title={t('Giao hàng')} />
+      <div data-tour="deliveries-tabs">
       <Tabs
         value={tab}
         onChange={setTab}
@@ -45,7 +46,9 @@ export default function Deliveries() {
           { value: 'cancelled', label: t('Đã hủy') },
         ]}
       />
-      <Input className="mb-3 w-72" placeholder={t('Tìm số phiếu, đơn, khách, địa chỉ…')} value={q} onChange={(e) => setQ(e.target.value)} />
+      </div>
+      <Input data-tour="deliveries-search" className="mb-3 w-72" placeholder={t('Tìm số phiếu, đơn, khách, địa chỉ…')} value={q} onChange={(e) => setQ(e.target.value)} />
+      <div data-tour="deliveries-list">
       {tab === 'orders' ? (
         <Table
           rows={orders.data?.items ?? []}
@@ -88,6 +91,7 @@ export default function Deliveries() {
           ]}
         />
       )}
+      </div>
       {plan && <CreateDeliveryDialog saleId={plan} onClose={() => setPlan(null)} onCreated={(id) => { setPlan(null); setOpen(id); }} />}
       {open && <DeliveryDialog id={open} onClose={() => setOpen(null)} />}
     </div>

@@ -43,13 +43,13 @@ export default function Projects() {
         title={t('Công trình')}
         actions={
           can('projects.write') && (
-            <Button onClick={() => setEdit({ status: 'active' })}>
+            <Button data-tour="projects-add" onClick={() => setEdit({ status: 'active' })}>
               <Plus size={16} /> {t('Thêm công trình')}
             </Button>
           )
         }
       />
-      <div className="mb-3 flex flex-wrap gap-2">
+      <div data-tour="projects-filter" className="mb-3 flex flex-wrap gap-2">
         <Input className="w-72" placeholder={t('Tìm tên, mã, địa chỉ, khách…')} value={q} onChange={(e) => setQ(e.target.value)} />
         <Select className="w-44" value={status} onChange={(e) => setStatus(e.target.value)}>
           <option value="active">{t('Đang thi công')}</option>
@@ -57,6 +57,7 @@ export default function Projects() {
           <option value="">{t('Tất cả')}</option>
         </Select>
       </div>
+      <div data-tour="projects-list">
       <Table
         rows={list.data ?? []}
         rowKey={(r) => r.id}
@@ -98,6 +99,7 @@ export default function Projects() {
           },
         ]}
       />
+      </div>
       {edit && <ProjectForm project={edit} onClose={() => setEdit(null)} />}
       {stmt && <StatementDialog customerId={stmt.customerId} projectId={stmt.id} title={stmt.name} onClose={() => setStmt(null)} />}
     </div>

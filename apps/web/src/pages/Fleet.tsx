@@ -45,7 +45,7 @@ export default function Fleet() {
   return (
     <div>
       <PageHeader title={t('Xe & tài xế')} />
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div data-tour="fleet-cards" className="grid gap-4 lg:grid-cols-2">
         <Card
           title={t('Xe giao hàng')}
           actions={
