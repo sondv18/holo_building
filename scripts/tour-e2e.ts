@@ -157,13 +157,20 @@ async function openRecord(page: Page, step: string | null): Promise<boolean> {
   if (!((await pop.textContent()) ?? '').match(/Mở một khách|Open a customer/)) return false;
   const row = page.locator('[data-tour="customers-list"] tbody tr:visible, [data-tour="customers-list"] .cursor-pointer:visible').first();
   if (!(await row.isVisible().catch(() => false))) return false;
+  const total = (t: string | null) => /(?:Bước|Step) \d+\/(\d+)/.exec(t ?? '')?.[1];
+  const before = total(await page.locator('.driver-popover-progress-text').textContent());
   await row.click({ force: true });
   const ok = await page
     .waitForFunction((prev) => document.querySelector('.driver-popover')?.getAttribute('data-tour-step') !== prev, step, { timeout: 10000 })
     .then(() => true, () => false);
   if (!ok) errors.push(`mở khách ở bước ${step}: hướng dẫn không tự sang bước chi tiết`);
   else if (!(await page.locator('[data-tour="customer-detail"]').isVisible())) errors.push(`mở khách ở bước ${step}: không thấy chi tiết khách`);
-  else console.log(`  mở khách thật ở bước ${step}: chi tiết hiện ra`);
+  else {
+    await page.waitForTimeout(450);
+    const after = total(await page.locator('.driver-popover-progress-text').textContent());
+    if (before !== after) errors.push(`mở khách ở bước ${step}: tổng "Bước x/y" đổi từ ${before} thành ${after}`);
+    console.log(`  mở khách thật ở bước ${step}: chi tiết hiện ra, tổng bước ${before} → ${after}`);
+  }
   return ok;
 }
 
