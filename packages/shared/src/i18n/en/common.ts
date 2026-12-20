@@ -118,8 +118,6 @@ const en: Record<string, string> = {
   'Hoàn tất thiết lập': 'Finish setup',
 
   // Giới thiệu
-  'Phần mềm bán hàng dành cho cửa hàng bán lẻ nhỏ: tạp hóa, vật tư, điện nước, phụ tùng.':
-    'Point-of-sale software for small retail shops: groceries, building supplies, electrical & plumbing, spare parts.',
   'Bản này đang chạy trên máy chủ: truy cập qua Internet bằng trình duyệt, dữ liệu lưu trên máy chủ của cửa hàng.':
     "This edition runs on a server: access it over the Internet with a browser; data is stored on the store's server.",
   'Bản này chạy trên máy tính Windows: dữ liệu lưu hoàn toàn trên máy của bạn, không cần Internet.':

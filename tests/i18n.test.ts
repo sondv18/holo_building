@@ -110,3 +110,11 @@ describe('Server theo ngôn ngữ yêu cầu (X-Lang)', () => {
     expect(vi).toContain('In ngay');
   });
 });
+
+describe('Không sót chuỗi của khuôn HOLO POS (tạp hóa)', () => {
+  it('từ điển tiếng Anh không còn câu giới thiệu phần mềm tạp hóa', async () => {
+    const { default: common } = await import('../packages/shared/src/i18n/en/common.ts');
+    const bad = Object.entries(common).filter(([vi, en]) => /tạp hóa/i.test(vi) || /grocer/i.test(en));
+    expect(bad).toEqual([]);
+  });
+});
