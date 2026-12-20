@@ -208,15 +208,15 @@ export function computeOrder(lines: PricedLine[], orderDiscountMinor: number): C
 
 const vnd = new Intl.NumberFormat('vi-VN');
 export function formatMoney(minor: number): string {
-  return `${vnd.format(minor)} ₫`;
+  return `${vnd.format(minor + 0)} ₫`; // + 0: -0 hiện "0 ₫", không phải "-0 ₫"
 }
 export function formatNumber(n: number): string {
-  return vnd.format(n);
+  return vnd.format(n + 0);
 }
 
 /** 1500 -> "1,5"; 3000 -> "3" */
 export function formatQty(qtyMilli: number): string {
-  return new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 3 }).format(qtyMilli / QTY_SCALE);
+  return new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 3 }).format(qtyMilli / QTY_SCALE + 0);
 }
 
 /** Hệ số milli -> chuỗi hiển thị: 7220 -> "7,22". */
