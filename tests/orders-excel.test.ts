@@ -88,6 +88,7 @@ describe('Excel đơn hàng hằng ngày', () => {
     expect(items.rowCount).toBe(3);
     expect(items.getRow(2).getCell(3).value).toBe('Nước ngọt Cola');
     expect(items.getRow(2).getCell(5).value).toBe(3);
+    expect(items.getRow(2).getCell(6).value).toBeNull(); // đơn lấy tại cửa hàng: cột Đã giao để trống
     expect(items.getRow(3).getCell(3).value).toBe('Xi măng PCB40');
     expect(items.getRow(3).getCell(6).value).toBe(20); // Đã giao
     const trips = wb.getWorksheet('Phiếu giao')!;
